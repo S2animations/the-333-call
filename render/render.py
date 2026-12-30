@@ -1,11 +1,16 @@
 """Step 6: animate the Episode 1 stills and burn in the captions.
 
-- Reads shots/shotlist.json (60 segments: still, start, end, push) and audio/word_timings.json.
-- Every frame: still (slow 100% -> 106% push-in for push=in, else hold) + caption layer.
+- Reads shots/shotlist.json (64 segments in 40 cuts) and audio/word_timings.json.
+- Every frame: still + caption layer. The slow 100% -> 106% push-in runs over the
+  whole cut when the cut push is "in" (a cut flag from make_shots.py), so blinks and
+  tag pops that sit inside a cut keep the same smooth move; hold cuts stay still.
 - Captions: Anton, uppercase, white with a 10 px black outline, 105 px at 1080 wide.
-  1 to 4 words per group, timed to the voice, highlight words in yellow #F3BA2A or
-  red #EE594C. Each group pops 85% -> 100% over 3 frames (0.1 s) and stays centred at
-  64% of frame height, so the bottom 18% and the right 12% stay clear.
+  1 to 4 words per group (trailing punctuation stripped), timed to the voice, highlight
+  words in yellow #F3BA2A or red #EE594C. Each group pops 85% -> 93% -> 100% over
+  3 frames (0.1 s) and stays centred at 64% of frame height, so the bottom 18% and the
+  right 12% stay clear.
+- Line 14 has no burned caption: the choice card carries the words (cards A/B, VS,
+  "YOUR CALL: COMMENT A OR B" banner) and the sitter's eyes dart and blink once.
 - Frames go as raw RGB to FFmpeg (libx264, 30 fps, yuv420p) -> render/build/video_silent.mp4.
 """
 import json
@@ -42,8 +47,9 @@ GROUPS = {
     11: [(0, 1, {}), (2, 3, {3: "Y"}), (4, 5, {}), (6, 8, {}), (9, 11, {11: "Y"})],
     12: [(0, 1, {}), (2, 4, {}), (5, 7, {}), (8, 9, {}), (10, 11, {11: "R"}), (12, 12, {})],
     13: [(0, 2, {}), (3, 4, {}), (5, 7, {7: "R"})],
-    14: [(0, 1, {}), (2, 5, {3: "Y", 5: "R"})],
+    14: [],  # choice card: the card text is the caption for line 14
 }
+STRIP = ".,!?;:\"'\u201c\u201d\u2018\u2019()[]"
 
 _fonts = {}
 
@@ -60,11 +66,13 @@ def build_caps(wt):
         n = ln["line"]
         words, gs = [(w["word"], w["start"]) if isinstance(w, dict) else (w[0], w[1]) for w in ln["words"]], GROUPS[n]
         covered = sum(i1 - i0 + 1 for i0, i1, _ in gs)
+        if not gs:
+            continue  # line 14: choice card carries its own text
         assert covered == len(words), f"line {n}: groups cover {covered} of {len(words)} words"
         for gi, (i0, i1, hl) in enumerate(gs):
             s = words[i0][1]
             e = words[gs[gi + 1][0]][1] if gi + 1 < len(gs) else min(ln["end"] + 0.35, DUR)
-            toks = [(words[i][0].upper(), hl.get(i, "W")) for i in range(i0, i1 + 1)]
+            toks = [(words[i][0].strip(STRIP).upper(), hl.get(i, "W")) for i in range(i0, i1 + 1)]
             assert 1 <= len(toks) <= 4, toks
             caps.append({"line": n, "start": s, "end": e, "toks": toks})
     caps.sort(key=lambda c: c["start"])
@@ -110,11 +118,13 @@ def main():
         raise SystemExit(f"{bad} caption groups are too wide or too tall; fix GROUPS")
 
     # snap segments to the 30 fps grid; they must cover frames 0..1800 with no gap
+    cut_push = {c["id"]: c["push"] for c in sl["cuts"]}
+    cut_rng = {c["id"]: (round(c["start"] * FPS), round(c["end"] * FPS)) for c in sl["cuts"]}
     segs, prev = [], 0
     for s in sl["segments"]:
         f0, f1 = round(s["start"] * FPS), round(s["end"] * FPS)
         assert f0 == prev and f1 > f0, (s, prev)
-        segs.append((f0, f1, s["img"], s["push"]))
+        segs.append((f0, f1, s["img"], s["cut"]))
         prev = f1
     assert prev == N, prev
 
@@ -145,11 +155,12 @@ def main():
             src_cache[path] = (im, im.resize((2 * W, 2 * H), Image.LANCZOS))
         return src_cache[path]
 
-    def base_frame(path, push, i, n):
+    def base_frame(path, cut, i):
         orig, big = get_src(path)
-        if push != "in" or n <= 1:
+        cf0, cf1 = cut_rng[cut]
+        if cut_push[cut] != "in" or cf1 - cf0 <= 1:
             return orig
-        z = 1.0 + 0.06 * i / (n - 1)
+        z = 1.0 + 0.06 * min(max((i - cf0) / (cf1 - cf0 - 1), 0.0), 1.0)
         bw, bh = big.size
         cw, ch = bw / z, bh / z
         x0, y0 = (bw - cw) / 2, (bh - ch) / 2
@@ -162,14 +173,14 @@ def main():
     for i in range(N):
         while si < nsegs and i >= segs[si][1]:
             si += 1
-        f0, f1, img, push = segs[si]
-        fr = base_frame(img, push, i - f0, f1 - f0)
+        f0, f1, img, cut = segs[si]
+        fr = base_frame(img, cut, i)
         while ci < ncaps and i >= caprng[ci][1]:
             ci += 1
         if ci < ncaps and caprng[ci][0] <= i < caprng[ci][1]:
             cf0, cf1, k = caprng[ci]
             local = i - cf0
-            sc = (0.85, 0.90, 0.95)[local] if local < 3 else 1.0
+            sc = (0.85, 0.93, 1.0)[local] if local < 3 else 1.0
             key = (k, sc)
             if key not in capcache:
                 if len(capcache) > 8:

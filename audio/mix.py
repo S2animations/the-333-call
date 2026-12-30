@@ -73,7 +73,7 @@ def mix():
     raw = os.path.join(B, "mix_raw.wav")
     fc = (
         "[0:a]aresample=48000,aformat=channel_layouts=stereo[v];"
-        "[1:a]aformat=channel_layouts=stereo,adelay=150:all=1[dr];"
+        f"[1:a]aformat=channel_layouts=stereo,adelay=150:all=1[dr];"
         f"[2:a]aformat=channel_layouts=stereo,adelay={ms(RING_T)}:all=1[ring];"
         f"[3:a]aformat=channel_layouts=stereo,adelay={ms(CLICK_T)}:all=1[click];"
         f"[4:a]aformat=channel_layouts=stereo,adelay={ms(STAIR_T)}:all=1[stair];"
