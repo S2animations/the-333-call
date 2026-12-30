@@ -24,3 +24,9 @@ Step 4 environment fixes:
 - `torch` in `.venv` was changed from 2.16.0 to 2.6.0 (CPU wheel from `https://download.pytorch.org/whl/cpu`). Kokoro's phonemizer imports `spacy-curated-transformers`, which needs `torch.jit.script`; torch 2.16.0 does not export it. `audio/tts_common.py` also re-attaches `torch.jit.script` and `torch.jit.trace` if a torch build lacks them.
 - `espeakng-loader 0.2.4` points at a missing `phontab` on this Mac and exits 1. `audio/tts_common.py` patches its data path to `/opt/homebrew/share/espeak-ng-data` before Kokoro loads.
 - Audition pitch: librosa.pyin, 70-450 Hz, frame 2048, hop 256, at 24 kHz; median of voiced frames.
+
+Step 4 full voice (pick: `af_heart`):
+- `audio/generate.py` runs Kokoro per line (speed 1.1) and reads token timings from `res.tokens[].start_ts/end_ts` (Kokoro fills these from `pred_dur` when `return_output=True`).
+- Fallback `faster-whisper` is coded but was not needed (it is not installed in `.venv`).
+- Line 14 brightness: scipy RBJ high shelf, +2.5 dB at 2500 Hz, same length and timing.
+- Layout: 0.2 s lead-in, 0.45 s between lines, 1.0 s total silence before line 14, 2.25 s tail = 60.0 s.

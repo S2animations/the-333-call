@@ -25,4 +25,5 @@ Listening file: `audio/auditions/ep1_audition.mp3` (Heart → Bella → Heart + 
 WAV files: `audio/auditions/<voice>_<line>.wav`.
 Rebuild: `source .venv/bin/activate && python audio/audition.py`.
 
-Status: **STOP for voice pick.** Do not generate the full episode voice until the pick is made.
+Status: audition record from Step 4. The pick is `af_heart`; the full 14-line voice is in
+`audio/voice_report.md` and `audio/timings.json` (built by `audio/generate.py`).
