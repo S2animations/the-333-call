@@ -60,3 +60,13 @@ source .venv/bin/activate
 python shots/make_shots_v2.py
 python render/render.py
 ```
+
+## Cover photo (`art/v2/cover.py`)
+
+`python art/v2/cover.py` builds the Episode 1 cover photo (1080 × 1920) from the v2 art: the sitter on the handset, teal hall wall, pale ring arcs from the earpiece, 3:33 AM badge, red episode pill, the title `THE 3:33 CALL` (Anton, "3:33" yellow) and the hook `NEVER ANSWER THE LANDLINE.` ("NEVER" alert red). Outputs in `cover/`:
+
+- `ep1_cover.jpg` — 1080 × 1920 deliverable. A copy is on the share page as `cover.jpg` (also the video poster).
+- `ep1_cover_3x4.jpg` — 1080 × 1440 centre crop for Reels/TikTok profile grids. The layout keeps badge, title, face and hook inside this 3:4 box.
+- `ep1_cover.png` and `svg/ep1_cover.svg` — PNG source render and SVG.
+
+All `cover/` outputs are local only and ignored by Git, like the episode render builds.
