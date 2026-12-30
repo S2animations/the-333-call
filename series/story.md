@@ -48,23 +48,30 @@ Also shown in Episode 1:
 
 June went up to the attic 12 years ago and never came down. The hall line was cut the same year. She can only come back down when someone answers the phone and opens the attic. Whoever answers swaps places with her and becomes the one in the attic. June copies the handwriting of whoever is in the house last, so the rule in "your" handwriting is hers. It isn't proof you've been here before.
 
+### Episode 2 (Path A script, `series/episode-02-script.md`)
+
+| Clue (as shown) | Reading 1 | Reading 2 |
+| --- | --- | --- |
+| "House-sit for us. Never answer the landline." The job message came yesterday, signed "the Hollis family". | The family is still around and quietly hired you. | Someone used the family's name to bring you there — and knew the rule. |
+
 ## Vote results
 
-- **Episode 1 vote (A: RUN FOR THE DOOR vs B: LET HER OUT):** _not recorded yet — no votes have been received in the chat._ Record the result here when the user sends the votes, then write the Episode 2 script for the winning path.
-- **Episode 2 vote:** _pending (new A/B at the end of Episode 2)._
+- **Episode 1 vote (A: RUN FOR THE DOOR vs B: LET HER OUT):** **A — RUN FOR THE DOOR won.** Confirmed by the user on 2026-12-30 (no other vote count was received). Winning path: Episode 2 = Path A.
+- **Episode 2 vote:** _pending (new A/B at the end of Episode 2: A, go back in and answer. B, drive to the end of the road)._
 
 ## Episode 2 paths
 
 Rules for the winning path: open with "You picked A" or "You picked B". Pay off the cliffhanger within 10 seconds, add one new clue, and end on a worse problem with a new A/B. Show the script before animating.
 
-### If A wins (run for the door)
+### If A wins (run for the door) — **winner**
 
 - You're on the drive. Mrs. Pell from across the road says the Hollis family left years ago.
 - Your caller ID shows your number again.
-- New clue (one, reading two ways): _to write in the Episode 2 script._
+- New clue (one, reads two ways): the job message came yesterday, signed "the Hollis family": "House-sit for us. Never answer the landline." (The family is still around / someone used their name and knew the rule.)
 - New choice: **A, go back in and answer. B, drive to the end of the road.**
+- Script: `series/episode-02-script.md` — "Left Years Ago", 14 lines, 148 words, about 60 s. Written and waiting for review before voice and animation.
 
-### If B wins (let her out)
+### If B wins (let her out) — not used (A won)
 
 - You open the attic. June walks past you and down the stairs.
 - The attic bed is made up, and the pillow has your real name on it.
