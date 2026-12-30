@@ -42,3 +42,6 @@ art/v2/_check/
 # Render builds (local only; rebuild from render/*.py)
 render/build/
 render/*.mp4
+
+# Cover photo builds (local only; rebuild from art/v2/cover.py)
+cover/
