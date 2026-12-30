@@ -18,3 +18,15 @@ art/hall.png
 # Generated audio (rebuild from audio/*.py)
 audio/auditions/*.wav
 audio/auditions/*.mp3
+
+# Voice lines (local only; rebuild from audio/generate.py)
+audio/lines/
+audio/voice_full.wav
+
+# Shot renders (local only; rebuild from shots/make_shots.py)
+shots/png/
+shots/svg/
+
+# Render builds (local only; rebuild from render/*.py)
+render/build/
+render/*.mp4
