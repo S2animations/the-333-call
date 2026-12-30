@@ -27,6 +27,49 @@ Flat 2D layered SVG art, Kokoro voice, FFmpeg sound and FFmpeg render.
 - Kokoro model: `hexgrad/Kokoro-82M` in the local Hugging Face cache.
 - Full setup notes: `SETUP.md`.
 
+## Step 2 — Art style
+
+Flat 2D vector cartoon drawn as layered SVG, rasterised to 1080 × 1920 PNG
+with `rsvg-convert`. Ink `#0C0E14`, 6 px at 1080 wide. Flat fills, one darker
+shadow shape per form, gradients only for light glows.
+
+Committed art sources (Python, draws layered SVG):
+
+- `art/lib.py` — SVG helpers, palette, `rsvg-convert` wrapper.
+- `art/sitter.py` — the sitter: layered eyes, mouth and brows; dark braid;
+  rust-orange cardigan; back view with phone; profile with handset; front
+  full-body view with dark jeans, turned-up cuffs, ankle boots and phone.
+- `art/hall.py` — the hall set: teal diamond wallpaper, wainscoting, kitchen
+  doorway with fridge and rule card, wall clock at 3:33, Hollis family photo
+  (four smiling kids plus the fifth girl scratched out except one eye), wall
+  phone with CALLER ID window and cut coiled cord, arched hall mirror, bare
+  bulb, attic stairs and ajar attic door, runner rug, plank floor.
+- `art/make_sitter_sheet.py` — builds `art/sitter_sheet.svg` and
+  `art/sitter_sheet.png` (6 expression tiles, back view, profile, full-body
+  front view).
+- `art/make_hall.py` — builds `art/hall.svg` and `art/hall.png`.
+- `art/README.md` — art notes, palette, rebuild commands.
+
+### Generated PNG and SVG files
+
+The generated art files are **not committed** to Git:
+
+- `art/sitter_sheet.svg` and `art/sitter_sheet.png` (1080 × 1920)
+- `art/hall.svg` and `art/hall.png` (1080 × 1920)
+
+They are rebuilt from the committed scripts. The scripts write them into
+`art/`, and `.gitignore` excludes them, so a clean checkout contains source
+code and docs only. Rebuild:
+
+```bash
+source .venv/bin/activate
+python art/make_sitter_sheet.py
+python art/make_hall.py
+```
+
+The scripts also write half-size previews to `art/_preview/` (local only,
+ignored by Git).
+
 ## Stops
 
 - Step 2: art style — sitter sheet + hall → **STOP for review**
