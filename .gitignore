@@ -23,9 +23,18 @@ audio/auditions/*.mp3
 audio/lines/
 audio/voice_full.wav
 
+# Generated timing tables (rebuild with audio/generate.py)
+audio/timings.json
+audio/token_timings.json
+
+# Sound mix (local only; rebuild from audio/mix.py)
+audio/mix.wav
+audio/build/
+
 # Shot renders (local only; rebuild from shots/make_shots.py)
 shots/png/
 shots/svg/
+shots/shotlist.json
 
 # Render builds (local only; rebuild from render/*.py)
 render/build/

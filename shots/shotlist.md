@@ -1,6 +1,7 @@
 # THE 3:33 CALL — Episode 1: One Rule · Shot list
-1080x1920 · 30 fps · 60.00 s · 40 hard cuts (each cut lands on a word) · 58 rendered stills/segments.
-Times are seconds on the episode timeline. Camera: **in** = slow 100%→106% push-in, **hold** = static.
+1080x1920 · 30 fps · 60.00 s · 40 hard cuts (each cut lands on a word) · 59 rendered stills · 64 segments.
+Times are seconds on the episode timeline. Camera: **in** = slow 100%→106% push-in over the whole cut, **hold** = static.
+Blink beats (0.1 s) sit inside cuts s04_1 (13.30–13.40 s), s08_3 (32.57–32.67 s, image s08_3b.png) and s09_2 (35.62–35.72 s); the choice card blinks once at 57.72–57.90 s.
 Tag top-centre: black tag, red header HOUSE RULES, cream body 1 RULE (lines 1–11); pops to 2 RULES in s12_2; gold 3:33 AM badge under it on line 3. No tag on lines 13–14.
 Highlights are the caption words shown in yellow or red.
 
