@@ -1,0 +1,103 @@
+{
+  "speed": 1.1,
+  "sr": 24000,
+  "lines": {
+    "line01": "The family left one rule on the fridge. Never answer the landline.",
+    "line02": "You're house-sitting this week. The hall phone was cut off years ago."
+  },
+  "voices": [
+    {
+      "slug": "af_heart",
+      "voice": "af_heart",
+      "label": "af_heart",
+      "lines": [
+        {
+          "id": "line01",
+          "text": "The family left one rule on the fridge. Never answer the landline.",
+          "file": "audio/auditions/af_heart_line01.wav",
+          "duration_s": 4.175,
+          "words": 12,
+          "wpm": 172.5,
+          "median_pitch_hz": 200.3,
+          "p90_pitch_hz": 275.2,
+          "voiced_frames": 215
+        },
+        {
+          "id": "line02",
+          "text": "You're house-sitting this week. The hall phone was cut off years ago.",
+          "file": "audio/auditions/af_heart_line02.wav",
+          "duration_s": 3.85,
+          "words": 12,
+          "wpm": 187.0,
+          "median_pitch_hz": 202.6,
+          "p90_pitch_hz": 256.8,
+          "voiced_frames": 191
+        }
+      ],
+      "combined_median_pitch_hz": 201.5,
+      "combined_p90_pitch_hz": 264.3
+    },
+    {
+      "slug": "af_bella",
+      "voice": "af_bella",
+      "label": "af_bella",
+      "lines": [
+        {
+          "id": "line01",
+          "text": "The family left one rule on the fridge. Never answer the landline.",
+          "file": "audio/auditions/af_bella_line01.wav",
+          "duration_s": 4.5,
+          "words": 12,
+          "wpm": 160.0,
+          "median_pitch_hz": 201.5,
+          "p90_pitch_hz": 249.0,
+          "voiced_frames": 294
+        },
+        {
+          "id": "line02",
+          "text": "You're house-sitting this week. The hall phone was cut off years ago.",
+          "file": "audio/auditions/af_bella_line02.wav",
+          "duration_s": 4.125,
+          "words": 12,
+          "wpm": 174.5,
+          "median_pitch_hz": 209.8,
+          "p90_pitch_hz": 258.2,
+          "voiced_frames": 243
+        }
+      ],
+      "combined_median_pitch_hz": 205.0,
+      "combined_p90_pitch_hz": 255.3
+    },
+    {
+      "slug": "af_heart_af_sky",
+      "voice": "af_heart,af_sky",
+      "label": "af_heart,af_sky (blend)",
+      "lines": [
+        {
+          "id": "line01",
+          "text": "The family left one rule on the fridge. Never answer the landline.",
+          "file": "audio/auditions/af_heart_af_sky_line01.wav",
+          "duration_s": 4.225,
+          "words": 12,
+          "wpm": 170.4,
+          "median_pitch_hz": 175.4,
+          "p90_pitch_hz": 253.8,
+          "voiced_frames": 201
+        },
+        {
+          "id": "line02",
+          "text": "You're house-sitting this week. The hall phone was cut off years ago.",
+          "file": "audio/auditions/af_heart_af_sky_line02.wav",
+          "duration_s": 3.9,
+          "words": 12,
+          "wpm": 184.6,
+          "median_pitch_hz": 179.5,
+          "p90_pitch_hz": 234.4,
+          "voiced_frames": 215
+        }
+      ],
+      "combined_median_pitch_hz": 177.4,
+      "combined_p90_pitch_hz": 241.7
+    }
+  ]
+}

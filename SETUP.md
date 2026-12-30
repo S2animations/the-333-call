@@ -19,3 +19,8 @@ Folders: `art/`, `audio/`, `shots/`, `render/`, `series/`.
 Notes:
 - Activate the Python env with `source .venv/bin/activate` (Python 3.12.16).
 - The macOS terminal has no GitHub credentials, so commits go to GitHub through the connected GitHub app tools.
+
+Step 4 environment fixes:
+- `torch` in `.venv` was changed from 2.16.0 to 2.6.0 (CPU wheel from `https://download.pytorch.org/whl/cpu`). Kokoro's phonemizer imports `spacy-curated-transformers`, which needs `torch.jit.script`; torch 2.16.0 does not export it. `audio/tts_common.py` also re-attaches `torch.jit.script` and `torch.jit.trace` if a torch build lacks them.
+- `espeakng-loader 0.2.4` points at a missing `phontab` on this Mac and exits 1. `audio/tts_common.py` patches its data path to `/opt/homebrew/share/espeak-ng-data` before Kokoro loads.
+- Audition pitch: librosa.pyin, 70-450 Hz, frame 2048, hop 256, at 24 kHz; median of voiced frames.

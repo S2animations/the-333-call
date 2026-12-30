@@ -14,7 +14,7 @@ Flat 2D layered SVG art, Kokoro voice, FFmpeg sound and FFmpeg render.
 | Git | found | 2.54.0 |
 | librsvg (`rsvg-convert`) | installed via Homebrew | 2.63.5 |
 | espeak-ng | found (preinstalled) | 1.52.0 |
-| PyTorch (CPU) | installed in `.venv` | 2.16.0 |
+| PyTorch (CPU) | installed in `.venv` (CPU wheel 2.6.0, see Step 4) | 2.6.0 |
 | Kokoro | installed in `.venv` | 0.9.4 |
 | soundfile | installed in `.venv` | 0.14.0 |
 | librosa | installed in `.venv` | 1.0.1 |
@@ -70,9 +70,46 @@ python art/make_hall.py
 The scripts also write half-size previews to `art/_preview/` (local only,
 ignored by Git).
 
+## Step 3 — Script
+
+`series/episode-01-script.md` holds the 14 lines of Episode 1 with the exact
+words from the brief. 150 spoken words. At 165 words per minute that is about
+54.5 s of speech, plus short pauses and 1 s of total silence before line 14.
+
+## Step 4 — Voice
+
+Kokoro 0.9.4, `lang_code="a"`, speed 1.1, 24 kHz mono. Audition lines 1 and 2
+with `af_heart`, `af_bella` and the blend `af_heart,af_sky`. Pitch is the
+median of voiced frames (librosa.pyin, 70–450 Hz, frame 2048, hop 256).
+Target: about 225 Hz, about 165 wpm.
+
+| Voice | Line | Duration | Median pitch | Rate |
+| --- | --- | ---: | ---: | ---: |
+| af_heart | 1 | 4.17 s | 200.3 Hz | 172 wpm |
+| af_heart | 2 | 3.85 s | 202.6 Hz | 187 wpm |
+| **af_heart** | **1 + 2** | **8.03 s** | **201.5 Hz** | — |
+| af_bella | 1 | 4.50 s | 201.5 Hz | 160 wpm |
+| af_bella | 2 | 4.12 s | 209.8 Hz | 174 wpm |
+| **af_bella** | **1 + 2** | **8.62 s** | **205.0 Hz** | — |
+| af_heart,af_sky | 1 | 4.22 s | 175.4 Hz | 170 wpm |
+| af_heart,af_sky | 2 | 3.90 s | 179.5 Hz | 185 wpm |
+| **af_heart,af_sky** | **1 + 2** | **8.12 s** | **177.4 Hz** | — |
+
+Sources: `audio/audition.py`, `audio/tts_common.py`,
+`audio/auditions/report.md`, `audio/auditions/auditions.json`.
+Generated WAV and MP3 files are local only and ignored by Git. Rebuild:
+
+```bash
+source .venv/bin/activate
+python audio/audition.py
+```
+
+Listening file (local): `audio/auditions/ep1_audition.mp3`.
+Status: **STOP for voice pick.** The 14-line voice pass waits for the pick.
+
 ## Stops
 
 - Step 2: art style — sitter sheet + hall → **STOP for review**
-- Step 4: voice auditions → **STOP for pick**
+- Step 4: voice auditions → **STOP for pick** (waiting for your pick)
 - Step 8: render + GitHub release `ep1`
 - Step 9: series story and next episodes

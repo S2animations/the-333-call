@@ -14,3 +14,7 @@ art/sitter_sheet.svg
 art/sitter_sheet.png
 art/hall.svg
 art/hall.png
+
+# Generated audio (rebuild from audio/*.py)
+audio/auditions/*.wav
+audio/auditions/*.mp3
