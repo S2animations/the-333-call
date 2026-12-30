@@ -42,3 +42,21 @@ python art/make_hall.py
 - BACK VIEW — braid, cardigan, phone glow
 - PROFILE — handset at ear, pale halo
 - FULL BODY — front view: cardigan, dark jeans with turned-up cuffs, ankle boots, phone
+
+## v2 rebuild (`art/v2/`)
+
+After feedback on the first render (character model broke in some shots, scenes did not read, look too rustic, motion too stiff), Episode 1 was rebuilt with a new style:
+
+- `v2/vlib.py` — style helpers: gradients, halos, subtle damask wall, top tag, pills, soft shadows.
+- `v2/chars.py` — one consistent sitter model (front, phone-call, back, eye close-up, choice panel), June, family-photo kids, rule cards.
+- `v2/scenes_v2.py` — all scenes; built by `shots/make_shots_v2.py`.
+
+Look: cinematic flat illustration. No heavy comic outlines; shapes are defined by tonal contrast, soft gradients, volumetric light, thin line work, film grain added in the render. One face model is reused in every sitter shot. The old `sitter.py` / `hall.py` / `scenes*.py` files stay for reference (v1 look).
+
+Rebuild Episode 1 v2:
+
+```bash
+source .venv/bin/activate
+python shots/make_shots_v2.py
+python render/render.py
+```
