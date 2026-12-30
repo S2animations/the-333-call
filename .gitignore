@@ -1,0 +1,16 @@
+# Local environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Draft / scratch (local only)
+art/_preview/
+art/_check/
+shots/_work/
+
+# Generated art (rebuild from art/*.py)
+art/sitter_sheet.svg
+art/sitter_sheet.png
+art/hall.svg
+art/hall.png
