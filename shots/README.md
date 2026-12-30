@@ -22,5 +22,3 @@ This v2 rebuild replaces the first flat-cartoon pass after feedback: one consist
 - Top tag HOUSE RULES / 1 RULE, pops to 2 RULES at 48.47 s (frame 1454, as "Underneath" starts); gold 3:33 AM badge on line 3.
 - Tags pop 0.15 s apart (FAMILY 4, PHOTO 5). Choice card beats, eye darts and one blink run from 55.57 s, then hold. Blink beats (0.1 s) on the sitter at 13.30 s, 32.57 s and 57.73 s.
 - Bottom 18% and right 12% of every frame stay clear; caption zone at about 64% of frame height.
-
-The larger v2 art sources live in the local working copy (payload limits); the repo keeps this list and the docs.

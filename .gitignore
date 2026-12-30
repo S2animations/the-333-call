@@ -31,10 +31,13 @@ audio/token_timings.json
 audio/mix.wav
 audio/build/
 
-# Shot renders (local only; rebuild from shots/make_shots.py)
+# Shot renders (local only; rebuild from shots/make_shots.py / make_shots_v2.py)
 shots/png/
 shots/svg/
+shots/v2/
 shots/shotlist.json
+art/v2/_preview/
+art/v2/_check/
 
 # Render builds (local only; rebuild from render/*.py)
 render/build/

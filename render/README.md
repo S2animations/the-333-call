@@ -22,5 +22,3 @@ Steps:
 Result (ffprobe): see the final report. Audio: −16.0 LUFS integrated, −1.4 dBFS true peak (unchanged mix).
 
 Checks done: ffprobe container/streams/duration; sampled frames pulled from the final MP4 across all 14 lines (camera moves, FX, captions inside the safe box, same characters); caption safe-box check on all 64 groups; audio loudness measured with `ebur128`.
-
-The v2 sources (`render/render.py`, `shots/make_shots_v2.py`, `art/v2/*.py`) live in the local working copy (payload limits); this repo keeps the docs and the shot list.
