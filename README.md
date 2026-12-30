@@ -137,10 +137,11 @@ python audio/generate.py
 - **Step 7 — Sound (unchanged).** `audio/mix.py` mixes the voice, a faint 50 Hz drone under lines 1–13 only, and four FFmpeg-made SFX (ring line 3, handset click line 4, stair creak line 10, door creak line 11). No music. Normalised to −16.0 LUFS, true peak −1.4 dBFS → `audio/mix.wav` (local, ignored). Details: `audio/README.md`.
 - **Step 8 — Render and check.** Mux to H.264 1080 × 1920 30 fps yuv420p + AAC 48 kHz stereo, 60.000 s, 28.2 MB → `render/build/the_333_call_ep1.mp4` (local, ignored). Release: https://github.com/S2animations/the-333-call/releases/tag/ep1. Details: `render/README.md`.
 - **Cover photo.** `art/v2/cover.py` builds the 1080 × 1920 Episode 1 cover from the v2 art: sitter on the handset, teal hall wall, 3:33 AM badge, episode pill, title and one-rule hook. Outputs in `cover/`: `ep1_cover.jpg` (1080 × 1920), `ep1_cover_3x4.jpg` (1080 × 1440 centre crop for profile grids) and `ep1_cover.png` (local only, like the render builds). Rebuild: `python art/v2/cover.py`. The share page (https://the-333-call-ep1-88se3w-preview.freebuff.site) uses `cover.jpg` as the video poster and offers it for download.
+- **Step 9 — Series story and Episode 2 script.** `series/story.md` holds the characters, every clue shown so far, the hidden truth, the vote results and the Episode 2–3 paths. Episode 1 vote winner: **A — RUN FOR THE DOOR** (confirmed by the user on 2026-12-30). Episode 2 script for Path A: `series/episode-02-script.md` ("Left Years Ago"), 14 lines, 148 words, about 60 s; it adds one new clue (the job message came yesterday, signed "the Hollis family") and ends on a new A/B: A, go back in and answer; B, drive to the end of the road.
 
 ## Stops
 
 - Step 2: art style — sitter sheet + hall → **STOP for review** (done)
 - Step 4: voice auditions → **STOP for pick** → picked `af_heart` (full voice done)
 - Step 8: render + GitHub release `ep1` → **STOP: release link + post caption** (done, v2 rebuild after feedback, waiting for votes)
-- Step 9: series story and next episodes → `series/story.md` written (characters, clues, hidden truth, vote results, Episode 2–3 paths); **waiting for the Episode 1 vote result (A or B)** before the Episode 2 script
+- Step 9: series story and Episode 2 script → `series/story.md` written; Episode 1 vote winner: A (RUN FOR THE DOOR); `series/episode-02-script.md` written → **STOP: review the Episode 2 script before voice, shots and render**
