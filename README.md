@@ -2,7 +2,7 @@
 
 A 3-part vertical horror motion comic series for Reels and TikTok.
 Format: 1080 × 1920, 30 fps, 58–63 s per episode. Free tools only.
-Flat 2D layered SVG art, Kokoro voice, FFmpeg sound and FFmpeg render.
+Layered SVG art, Kokoro voice, FFmpeg sound and FFmpeg render.
 
 ## Step 1 — Set up
 
@@ -28,6 +28,13 @@ Flat 2D layered SVG art, Kokoro voice, FFmpeg sound and FFmpeg render.
 - Full setup notes: `SETUP.md`.
 
 ## Step 2 — Art style
+
+> **v2 rebuild (current):** after visual feedback Episode 1 was rebuilt in a
+> cleaner cinematic vector style: `art/v2/vlib.py`, `art/v2/chars.py`,
+> `art/v2/scenes_v2.py`. No heavy comic outlines; shapes come from tonal
+> contrast, soft gradients, volumetric light and thin line work. One sitter
+> face model is reused in every shot. The notes below describe the first
+> flat-cartoon pass (kept for reference).
 
 Flat 2D vector cartoon drawn as layered SVG, rasterised to 1080 × 1920 PNG
 with `rsvg-convert`. Ink `#0C0E14`, 6 px at 1080 wide. Flat fills, one darker
@@ -123,16 +130,16 @@ source .venv/bin/activate
 python audio/generate.py
 ```
 
-## Steps 5–8 — Shots, animation, sound, render
+## Steps 5–8 — Shots, animation, sound, render (v2 rebuild)
 
-- **Step 5 — Shots.** `art/scenes.py`, `art/scenes_hall.py`, `art/scenes_hall2.py` and `art/scenes_june.py` build the inner SVG for each shot; `shots/make_shots.py` writes `shots/png/*.png` (59 stills: 55 shots + 4 blink variants, 1080 × 1920, `rsvg-convert`), checks the timeline is continuous 0 → 60.00 s and writes `shots/shotlist.json` (40 hard cuts, 64 segments, 60.00 s; generated, ignored by Git). Shot list with descriptions: `shots/shotlist.md`. Details: `shots/README.md`.
-- **Step 6 — Animation and captions.** `render/render.py` pipes 1800 frames to FFmpeg: hard cuts on words, cut-level push-ins 100% → 106%, caption groups on the word starts (Anton, uppercase, white, 10 px black outline, 1–4 words, highlights yellow #F3BA2A or red #EE594C, pop 85% → 100% in 3 frames, centred at 64% height, bottom 18% and right 12% clear). The choice card (line 14) carries its own text; no burned caption there.
-- **Step 7 — Sound.** `audio/mix.py` mixes the voice, a faint 50 Hz drone under lines 1–13 only, and four FFmpeg-made SFX (ring line 3, handset click line 4, stair creak line 10, door creak line 11). No music. Normalised to −16.0 LUFS, true peak −1.4 dBFS → `audio/mix.wav` (local, ignored). Details: `audio/README.md`.
-- **Step 8 — Render and check.** Mux to H.264 1080 × 1920 30 fps yuv420p + AAC 48 kHz stereo, 60.000 s, 24.9 MB → `render/build/the_333_call_ep1.mp4` (local, ignored). Release: https://github.com/S2animations/the-333-call/releases/tag/ep1. Details: `render/README.md`.
+- **Step 5 — Shots.** `art/v2/scenes_v2.py` (with `art/v2/chars.py`, `art/v2/vlib.py`) builds every still; `shots/make_shots_v2.py` writes 45 stills + 2 RGBA tokens into `shots/v2/` (1080 × 1920, `rsvg-convert`), checks frames 0–1800 with no gap and writes `shots/shotlist.json` (51 segments, 50 shot changes, 60.00 s; local only). Shot list: `shots/shotlist.md`. Details: `shots/README.md`.
+- **Step 6 — Animation and captions.** `render/render.py` pipes 1800 frames to FFmpeg: eased zoom/pan cameras with smoothstep interpolation, soft cross-dissolves on scene changes, hard cuts on key beats, animated in-shot layers (ringing phone shake + ring waves, whisper arcs, ticking second hand, eye glints, dust, light pulse, lifted rule card 47.05–48.32 s), fine film grain. Captions: Anton uppercase white with 10 px black outline, 1–4 words, highlights yellow #F3BA2A or red #EE594C, pop 85% → 100% in 3 frames, centred at 64% height, bottom 18% and right 12% clear. Line 14 has no burned caption; the choice card carries the words and the sitter's eyes dart, then blink once.
+- **Step 7 — Sound (unchanged).** `audio/mix.py` mixes the voice, a faint 50 Hz drone under lines 1–13 only, and four FFmpeg-made SFX (ring line 3, handset click line 4, stair creak line 10, door creak line 11). No music. Normalised to −16.0 LUFS, true peak −1.4 dBFS → `audio/mix.wav` (local, ignored). Details: `audio/README.md`.
+- **Step 8 — Render and check.** Mux to H.264 1080 × 1920 30 fps yuv420p + AAC 48 kHz stereo, 60.000 s, 28.2 MB → `render/build/the_333_call_ep1.mp4` (local, ignored). Release: https://github.com/S2animations/the-333-call/releases/tag/ep1. Details: `render/README.md`.
 
 ## Stops
 
 - Step 2: art style — sitter sheet + hall → **STOP for review** (done)
 - Step 4: voice auditions → **STOP for pick** → picked `af_heart` (full voice done)
-- Step 8: render + GitHub release `ep1` → **STOP: release link + post caption** (done, waiting for votes)
+- Step 8: render + GitHub release `ep1` → **STOP: release link + post caption** (done, v2 rebuild after feedback, waiting for votes)
 - Step 9: series story and next episodes (after the votes)
