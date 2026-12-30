@@ -143,4 +143,4 @@ python audio/generate.py
 - Step 2: art style — sitter sheet + hall → **STOP for review** (done)
 - Step 4: voice auditions → **STOP for pick** → picked `af_heart` (full voice done)
 - Step 8: render + GitHub release `ep1` → **STOP: release link + post caption** (done, v2 rebuild after feedback, waiting for votes)
-- Step 9: series story and next episodes (after the votes)
+- Step 9: series story and next episodes → `series/story.md` written (characters, clues, hidden truth, vote results, Episode 2–3 paths); **waiting for the Episode 1 vote result (A or B)** before the Episode 2 script
